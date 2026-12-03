@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Reginald Kwasi Mireku – hydrology, satellite remote sensing and climate extremes. M.Sc. candidate in Water and Environmental Engineering, Warsaw University of Life Sciences (SGGW).">
+<meta name="theme-color" content="#071a1c">
+<title>Reginald Kwasi Mireku | Hydrology, Remote Sensing &amp; Climate</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+:root {
+  color-scheme: dark;
+  --background: #071a1c;
+  --surface: #0b2427;
+  --text: #ecebe4;
+  --muted: #b4bfb8;
+  --cyan: #f2b544;
+  --aqua: #2dd4bf;
+  --line: rgba(245, 236, 214, .11);
+  --panel: rgba(255, 255, 255, .042);
+  --shade: 0 25px 60px rgba(0, 0, 0, .3);
+  --size: 1200px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --background: #071a1c; --surface: #0b2427; --text: #ecebe4; --muted: #b4bfb8; }
+}
+:root[data-theme="dark"] { --background: #071a1c; --surface: #0b2427; --text: #ecebe4; --muted: #b4bfb8; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--background);
+  background-image: radial-gradient(ellipse at 18% 0, rgba(45, 212, 191, .14), transparent 31%), radial-gradient(ellipse at 78% 3%, rgba(242, 181, 68, .13), transparent 30%), linear-gradient(135deg, #0b2427 0%, #071a1c 54%, #0a2226 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  font: 1rem/1.7 Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+img { display: block; max-width: 100%; }
+a { color: var(--cyan); text-underline-offset: .2em; }
+a:hover { color: #ffd98a; }
+button { font: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid #5eead4; outline-offset: 4px; }
+h1, h2, h3, p { margin: 0; }
+h1 { color: #fbf6ea; font: 700 clamp(2.25rem, 3.05vw, 2.7rem)/1.44 'Playfair Display', Georgia, serif; }
+h2 { font-size: 1.5rem; line-height: 1.55; }
+h3 { font-size: 1.12rem; line-height: 1.55; }
+.container { width: min(var(--size), calc(100% - 3rem)); margin-inline: auto; }
+.skip-link { position: absolute; top: .65rem; left: .65rem; z-index: 20; padding: .5rem 1rem; color: var(--text); background: var(--surface); transform: translateY(-180%); }
+.skip-link:focus { transform: translateY(0); }
+
+.hero { padding: 48px 0 92px; }
+.hero-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 32px; align-items: center; }
+.eyebrow { color: var(--cyan); font-size: .79rem; letter-spacing: .18em; line-height: 1.55; text-transform: uppercase; }
+.hero h1 { margin-top: .24rem; }
+.intro { margin-top: 1rem; max-width: 38rem; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.1rem 0 .8rem; }
+.button { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 999px; padding: .58rem 1rem; color: var(--text); font-weight: 600; text-decoration: none; }
+.primary, .location { background: linear-gradient(135deg, var(--cyan), var(--aqua)); color: var(--background); }
+.primary { box-shadow: 0 10px 30px rgba(242, 181, 68, .25); }
+.primary:hover, .primary:focus-visible { color: var(--background); filter: brightness(1.1); }
+.ghost { background: rgba(255, 255, 255, .06); }
+.ghost:hover { background: rgba(255, 255, 255, .11); color: #fff; }
+.pills { display: flex; flex-wrap: wrap; gap: .6rem; padding: 0; margin: 0; list-style: none; }
+.pills li { border: 1px solid var(--line); border-radius: .62rem; padding: .58rem .75rem; background: rgba(255, 255, 255, .055); color: var(--muted); font-size: .94rem; }
+.hero-media { position: relative; margin: 0; padding: 14px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255, 255, 255, .045); box-shadow: var(--shade); }
+.hero-media img, .portrait-fallback { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 70% 30%; border-radius: 12px; background: #12363a; }
+.portrait-fallback { display: flex; align-items: center; justify-content: center; font: 700 4.5rem/1 'Playfair Display', Georgia, serif; color: rgba(251, 246, 234, .85); background: radial-gradient(circle at 30% 25%, rgba(242, 181, 68, .35), transparent 55%), linear-gradient(160deg, #0f3a3d, #0a2226); }
+.location { position: absolute; bottom: 14px; right: 14px; border-radius: 999px; padding: .42rem .85rem; font-size: .92rem; font-weight: 700; }
+
+.navbar { position: sticky; top: 0; z-index: 10; background: rgba(7, 26, 28, .95); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
+.nav-layout { display: flex; align-items: center; justify-content: space-between; min-height: 52px; gap: 1rem 2rem; }
+.brand, .nav-links a { color: var(--text); font-weight: 600; text-decoration: none; }
+.brand { flex: 0 0 auto; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .15rem clamp(.8rem, 2vw, 1.8rem); padding-block: .68rem; }
+.nav-links a:hover, .nav-links a[aria-current] { color: var(--cyan); }
+.menu-toggle { min-height: 2.5rem; padding: .35rem .85rem; color: var(--text); border-radius: .5rem; border: 1px solid var(--line); background: var(--panel); cursor: pointer; }
+
+.page-layout { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 24px; align-items: start; padding-block: 24px 2.5rem; }
+.profile-card, .card { border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shade); }
+.profile-card { position: sticky; top: 76px; padding: 18px; background: rgba(11, 36, 39, .8); }
+.profile-card > p { margin: .55rem 0 .8rem; }
+.muted { color: var(--muted); }
+.profile-details { margin: .4rem 0 .85rem; padding: 0 .45rem; color: var(--muted); list-style: none; }
+.profile-details li + li { margin-top: .38rem; }
+.profiles { display: grid; gap: .45rem; }
+.profiles a { padding: .53rem .7rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--panel); color: var(--text); font-weight: 600; text-decoration: none; }
+.profiles a:hover { color: var(--cyan); background: rgba(255, 255, 255, .075); }
+.profile-cv { display: grid; gap: .5rem; margin-top: .8rem; padding-top: .8rem; border-top: 1px solid var(--line); }
+.content { display: grid; min-width: 0; gap: 16px; }
+.card { min-width: 0; padding: 20px 22px; background: var(--panel); }
+.card > .eyebrow { margin-bottom: .12rem; }
+.card > p:not(.eyebrow) { margin-top: .8rem; }
+.card > h3 { margin-top: .9rem; }
+.card > .pills { margin-top: .7rem; }
+.card > .button { margin-top: .5rem; }
+.two-columns, .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin-top: 1.05rem; }
+.two-columns article > ul { margin: .5rem 0 0; padding-inline-start: 1.25rem; }
+.two-columns article li + li, .list li + li { margin-top: .45rem; }
+#research .two-columns article:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.skills-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.skills-grid article { background: rgba(255, 255, 255, .032); border: 1px solid var(--line); border-radius: 12px; padding: .8rem; }
+.skills-grid p { margin-top: .25rem; color: var(--muted); }
+.timeline { margin: 1rem 0 .25rem; padding-inline-start: 1.15rem; list-style: none; border-inline-start: 2px solid rgba(242, 181, 68, .35); }
+.timeline li { position: relative; padding-bottom: 1rem; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::before { content: ''; position: absolute; inset-inline-start: calc(-1.15rem - 6px); top: .55rem; width: 10px; height: 10px; border-radius: 50%; background: var(--cyan); }
+.timeline p { margin-top: .17rem; }
+.list, .citation-list { margin: .7rem 0 .5rem; padding-inline-start: 1.3rem; }
+.citation-list li { padding-inline-start: .2rem; margin-bottom: .68rem; }
+.footer { border-top: 1px solid var(--line); background: rgba(7, 26, 28, .52); color: var(--muted); }
+.footer-layout { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; padding-block: 1.1rem; }
+.footer a { overflow-wrap: anywhere; }
+
+@media (max-width: 65rem) {
+  .nav-layout { gap: .5rem 1rem; }
+  .nav-links { gap: .2rem .85rem; font-size: .87rem; }
+  .page-layout { grid-template-columns: minmax(0, 255px) minmax(0, 1fr); }
+  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 48rem) {
+  .container { width: calc(100% - 2rem); }
+  .hero { padding: 30px 0 32px; }
+  .hero-layout, .page-layout { grid-template-columns: 1fr; }
+  .hero-layout { gap: 1.45rem; }
+  .hero-media { max-width: 32rem; margin-inline: auto; width: 100%; }
+  .hero-media img, .portrait-fallback { aspect-ratio: 1; }
+  .profile-card { position: static; }
+  .nav-layout { flex-wrap: wrap; }
+  .nav-links { justify-content: flex-start; width: 100%; }
+  .nav-links[data-enhanced] { position: absolute; top: 100%; inset-inline: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .6rem 1rem 1rem; background: var(--background); border-bottom: 1px solid var(--line); }
+  .nav-links[data-enhanced] a { padding-block: .33rem; }
+  .menu-toggle:not([hidden]) { display: inline-flex; align-items: center; }
+  .card { padding-inline: 16px; }
+}
+
+@media (max-width: 32rem) {
+  .two-columns, .skills-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#about">Skip to content</a>
+  <header class="hero">
+    <div class="container hero-layout">
+      <div class="hero-copy">
+        <p class="eyebrow">Hydrology · Remote Sensing · Climate</p>
+        <h1>Reginald Kwasi Mireku</h1>
+        <p class="intro">M.Sc. Water and Environmental Engineering</p>
+        <div class="actions">
+          <a class="button primary" href="mailto:reginaldmireku927@gmail.com">Contact</a>
+          <a class="button ghost" href="cv.pdf" target="_blank" rel="noopener">Download CV</a>
+        </div>
+        <ul class="pills" aria-label="Research topics">
+          <li>Satellite hydrology &amp; SWOT</li>
+          <li>Compound climate extremes</li>
+          <li>Flood hazard mapping</li>
+          <li>Machine learning &amp; Earth observation</li>
+          <li>Google Earth Engine &amp; GIS</li>
+        </ul>
+      </div>
+      <figure class="hero-media">
+        <!-- Upload your photo as photo.jpg; until then the initials show -->
+        <img src="photo.jpg" width="960" height="960" alt="Portrait of Reginald Kwasi Mireku" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'portrait-fallback',textContent:'RKM'}))">
+        <figcaption class="location">Warsaw, Poland</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container nav-layout">
+      <a class="brand" href="#top" aria-label="Reginald Kwasi Mireku, top of page">R. K. Mireku</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+      <div class="nav-links" id="site-nav">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#publications">Selected Publications</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#references">References</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container page-layout">
+    <aside class="profile-card" aria-labelledby="profile-title">
+      <h2 id="profile-title">Profile</h2>
+      <p class="muted">Using satellite data, statistics and models to understand water and climate extremes.</p>
+      <ul class="profile-details">
+        <li>Warsaw University of Life Sciences (SGGW)</li>
+        <li>Warsaw, Poland</li>
+      </ul>
+      <div class="profiles">
+        <a href="mailto:reginaldmireku927@gmail.com">Email</a>
+      </div>
+      <div class="profile-cv">
+        <p class="muted">Academic CV</p>
+        <a class="button ghost" href="cv.pdf" target="_blank" rel="noopener">View &amp; Download</a>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section id="about" class="card" aria-labelledby="about-title">
+        <p class="eyebrow">Overview</p>
+        <h2 id="about-title">About Me</h2>
+        <p>I am a Master's candidate in Water and Environmental Engineering at Warsaw University of Life Sciences (SGGW) and Kumasi Technical University (KsTU), working with Dr Mohammad Reza Eini. I hold a First Class B.A. in Geography and Rural Development from KNUST, Ghana.</p>
+        <p>My research uses satellite observations and statistical methods to study water and climate. I have validated SWOT satellite lake levels against gauges on 58 Polish lakes, and studied how rising rainfall hides a warming-driven increase in compound dry–heat months in the Volta River Basin, West Africa.</p>
+        <p>I also work on how heat and drought affect crop yields in Germany and Poland, and my Master's thesis maps flood-prone areas in Kumasi and Warsaw using GIS, Sentinel-1 radar and HEC-RAS.</p>
+      </section>
+
+      <section id="research" class="card" aria-labelledby="research-title">
+        <p class="eyebrow">Focus Areas</p>
+        <h2 id="research-title">Research Interests</h2>
+        <ul class="pills">
+          <li>Satellite hydrology</li>
+          <li>Compound climate extremes</li>
+          <li>Machine learning &amp; data-driven models</li>
+          <li>Flood hazard</li>
+          <li>Climate impacts on agriculture</li>
+        </ul>
+        <div class="two-columns">
+          <article>
+            <h3>Satellite Hydrology</h3>
+            <ul>
+              <li>Validation of SWOT lake water levels against in-situ gauges, including the effects of quality screening, lake size and ice cover.</li>
+              <li>Sentinel-1 and Sentinel-2 imagery for mapping water and river change.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Compound Climate Extremes</h3>
+            <ul>
+              <li>Compound dry–heat events in West Africa and Central Europe using CHIRPS and ERA5-Land.</li>
+              <li>Trend detection with modified Mann–Kendall tests, false-discovery-rate control and counterfactual detrending.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Machine Learning &amp; Data-Driven Models</h3>
+            <ul>
+              <li>Data-driven and surrogate models for water and climate problems.</li>
+              <li>Forward-in-time model evaluation with bootstrap confidence intervals.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Flood Hazard</h3>
+            <ul>
+              <li>Flood-prone areas in Kumasi (Ghana) and Warsaw (Poland) using multi-criteria analysis, Sentinel-1 SAR, LiDAR and NDWI.</li>
+              <li>Rainfall–runoff and inundation modelling with HEC-HMS and HEC-RAS.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Climate Impacts on Agriculture</h3>
+            <ul>
+              <li>Crop-yield response to heat and drought across German districts and Polish provinces.</li>
+              <li>Benchmarking against the ABSOLUT yield model.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="education" class="card" aria-labelledby="education-title">
+        <p class="eyebrow">Academic Path</p>
+        <h2 id="education-title">Education</h2>
+        <ul class="timeline">
+          <li><h3>M.Sc. Water and Environmental Engineering</h3><p class="muted">Warsaw University of Life Sciences (SGGW) · 2025–present</p><p>Thesis on flood hazard and flood-prone areas in Kumasi (Ghana) and Warsaw (Poland) using GIS and remote sensing.</p></li>
+          <li><h3>M.Tech Water and Environmental Engineering</h3><p class="muted">Kumasi Technical University (KsTU) · 2025</p></li>
+          <li><h3>B.A. Geography and Rural Development</h3><p class="muted">Kwame Nkrumah University of Science and Technology (KNUST) · 2018–2022</p></li>
+        </ul>
+      </section>
+
+      <section id="skills" class="card" aria-labelledby="skills-title">
+        <p class="eyebrow">Toolbox</p>
+        <h2 id="skills-title">Technical Skills</h2>
+        <div class="skills-grid">
+          <article><h3>Modeling</h3><p>HEC-RAS and HEC-HMS for flood and rainfall–runoff modelling; trend and compound-event analysis.</p></article>
+          <article><h3>Computing</h3><p>R, Python and SPSS.</p></article>
+          <article><h3>Applications</h3><p>QGIS and Google Earth Engine for geospatial analysis and remote sensing.</p></article>
+          <article><h3>Scientific Writing</h3><p>Journal manuscripts in hydrology and climate extremes.</p></article>
+          <article><h3>Data</h3><p>SWOT, Sentinel-1, Sentinel-2, CHIRPS and ERA5-Land.</p></article>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="honors-title">
+        <h2 id="honors-title">Honors</h2>
+        <ul class="list"><li>B.A. with First Class Honours, KNUST.</li><li>Overall Best Climatology Student, KNUST, 2021.</li></ul>
+      </section>
+
+      <section id="teaching" class="card" aria-labelledby="teaching-title">
+        <p class="eyebrow">Mentorship</p>
+        <h2 id="teaching-title">Teaching Experience</h2>
+        <ul class="list">
+          <li><strong>Climatology, Research Methods and Cartography</strong> · Teaching &amp; Research Assistant, Department of Geography, KNUST (2022–2023). Supported lectures for classes of 100+ undergraduate students.</li>
+        </ul>
+      </section>
+
+      <section id="publications" class="card" aria-labelledby="publications-title">
+        <p class="eyebrow">Selected Work</p>
+        <h2 id="publications-title">Selected Publications</h2>
+        <ol class="citation-list">
+          <li><strong>Mireku, R. K.</strong>, Asenso, R., Mohammed, A. S., Karami, Y. &amp; Eini, M. R. Validation of SWOT LakeSP water level variations against gauges on 58 Polish lakes. <em>Scientific Reports</em> (under review).</li>
+          <li><strong>Mireku, R. K.</strong> &amp; Eini, M. R. Rainfall recovery offsets a warming-driven rise in compound dry–heat months in the Volta River Basin, West Africa. <em>Weather and Climate Extremes</em> (under review).</li>
+          <li>Eini, M. R., Karami, Y., Ghasemi, M. &amp; <strong>Mireku, R. K.</strong> Increasing compound dry–heat extremes in Central Europe: evidence from Poland and the Odra and Vistula basins. <em>Journal of Hydrology: Regional Studies</em> (under review).</li>
+        </ol>
+      </section>
+
+      <section id="references" class="card" aria-labelledby="references-title">
+        <h2 id="references-title">References</h2>
+        <p>Academic references are available on request. <a href="mailto:reginaldmireku927@gmail.com">Contact me by email.</a></p>
+      </section>
+    </main>
+  </div>
+
+  <footer id="contact" class="footer"><div class="container footer-layout"><span>© 2026 Reginald Kwasi Mireku</span><a href="mailto:reginaldmireku927@gmail.com">reginaldmireku927@gmail.com</a></div></footer>
+<script>
+const menuButton = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('#site-nav');
+const sectionLinks = [...navigation.querySelectorAll('a[href^="#"]')];
+const mobileLayout = window.matchMedia('(max-width: 48rem)');
+
+navigation.dataset.enhanced = '';
+
+function closeMenu() {
+  menuButton.setAttribute('aria-expanded', 'false');
+  navigation.hidden = mobileLayout.matches;
+}
+
+function syncMenu() {
+  menuButton.hidden = !mobileLayout.matches;
+  closeMenu();
+}
+
+function markCurrentLink() {
+  for (const link of sectionLinks) {
+    if (link.hash === window.location.hash) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+
+menuButton.addEventListener('click', () => {
+  const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+  menuButton.setAttribute('aria-expanded', String(!isOpen));
+  navigation.hidden = isOpen;
+});
+
+navigation.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || !mobileLayout.matches) return;
+  closeMenu();
+  const target = document.querySelector(link.hash);
+  target.setAttribute('tabindex', '-1');
+  target.focus({ preventScroll: true });
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || menuButton.getAttribute('aria-expanded') !== 'true') return;
+  closeMenu();
+  menuButton.focus();
+});
+
+mobileLayout.addEventListener('change', syncMenu);
+window.addEventListener('hashchange', markCurrentLink);
+syncMenu();
+markCurrentLink();
+</script>
+</body>
+</html>
